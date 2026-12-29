@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(Math.min(screen.width,screen.height)<=760){document.querySelector('meta[name=viewport]').setAttribute('content','width=1200');document.documentElement.classList.add('mobgor');}</script>
+<title>Chill Portfolyo · Sade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,800;1,6..96,400&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --masa:#1a1a1a; --kagit:#fff; --mur:#0a0a0a; --gri:#6b6b6b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--masa); color:var(--mur); font-family:"Inter Tight",sans-serif; }
+  .serif { font-family:"Bodoni Moda",serif; }
+
+  /* masa üstünde sayfalar */
+  .yayilim { display:flex; justify-content:center; gap:0; padding:4vh 4vw; min-height:100vh; align-items:center; }
+  .sayfa { position:relative; background:var(--kagit); width:min(44vw, 620px, 64vh); aspect-ratio:4/5.4; overflow:hidden;
+           box-shadow:0 30px 60px rgba(0,0,0,.45); }
+  /* gölge: sayfalar tek blok, sırt kıvrımı ortada */
+  .yayilim { filter:drop-shadow(0 26px 34px rgba(0,0,0,.5)); }
+  .yayilim .sayfa { box-shadow:none; }
+  .yayilim .sayfa.sol::after, .yayilim .sayfa.sag::after { content:""; position:absolute; top:0; bottom:0; width:9cqw; z-index:5; pointer-events:none; }
+  .yayilim .sayfa.sol::after { right:0; background:linear-gradient(to left, rgba(0,0,0,.22), rgba(0,0,0,.07) 35%, rgba(0,0,0,0)); }
+  .yayilim .sayfa.sag::after { left:0; background:linear-gradient(to right, rgba(0,0,0,.22), rgba(0,0,0,.07) 35%, rgba(0,0,0,0)); }
+
+  /* KAPAK (yatay, iki sayfa genişliği) */
+  .kapak { width:calc(2 * min(44vw, 620px, 64vh)); aspect-ratio:8/5.4; container-type:inline-size; padding:0; display:flex; flex-direction:column; }
+  .kapak .ust { display:flex; justify-content:space-between; padding:2.2cqw 3cqw 0; font-size:max(10px,.85cqw); letter-spacing:.22em; text-transform:uppercase; }
+  .kapak .mast { text-align:center; font-weight:500; color:var(--mur); font-size:26cqw; letter-spacing:-.035em; line-height:.74; margin:1.4cqw 0 2cqw; }
+  .kapak .foto { position:relative; flex:1; }
+  .kapak .foto img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:none; }
+  .kapak .alt { position:absolute; left:3cqw; right:3cqw; bottom:3cqw; display:flex; justify-content:space-between; align-items:baseline;
+                color:#fff; font-family:"Inter Tight",sans-serif; font-weight:500; font-size:max(11px,1.25cqw); letter-spacing:.32em; text-transform:uppercase; line-height:1; }
+
+  /* İÇİNDEKİLER */
+  .foto-sayfa img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 20%; filter:none; }
+  .foto-sayfa { container-type:inline-size; }
+  .foto-sayfa .kesik { z-index:2; }
+  .dev { position:absolute; z-index:1; left:4%; right:4%; top:7%; font-weight:800; color:var(--mur);
+         font-size:31cqw; line-height:.92; }
+  .dev div { display:flex; justify-content:space-between; }
+  .liste-sayfa { padding:9% 9% 7%; display:flex; flex-direction:column; }
+  .liste-sayfa .etiket { font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--gri); }
+  .liste-sayfa ol { list-style:none; margin-top:auto; }
+  .liste-sayfa li { display:grid; grid-template-columns:3.2em 1fr; padding:14px 0; border-top:1px solid var(--mur); }
+  .liste-sayfa li:last-child { border-bottom:1px solid var(--mur); }
+  .liste-sayfa .no { font-size:11px; letter-spacing:.1em; padding-top:6px; }
+  .liste-sayfa .ad { font-family:"Bodoni Moda",serif; font-size:clamp(22px, 2.3vw, 34px); line-height:1; }
+  .liste-sayfa .ac { grid-column:2; margin-top:4px; font-size:12px; color:var(--gri); }
+  .liste-sayfa .kunye { margin-top:22px; font-size:10px; letter-spacing:.22em; text-transform:uppercase; display:flex; justify-content:space-between; }
+
+
+  /* telefon: tarayıcı sayfayı 1200px genişlikte çizip ekrana sığdırır (zoom yok) */
+  .mobgor .yayilim { min-height:0; padding:22px 40px; }
+  .mobgor .sayfa { width:560px; }
+  .mobgor .kapak { width:1120px; }
+  .mobgor .liste-sayfa .ad { font-size:28px; }
+  /* BÖLÜM SAYFALARI */
+  .sayfa { container-type:inline-size; }
+  .sayfa > .no { position:absolute; bottom:3.2cqw; font-size:max(9px,2.1cqw); letter-spacing:.18em; z-index:3; }
+  .sayfa.sol > .no { left:4.5cqw; } .sayfa.sag > .no { right:4.5cqw; }
+  .sayfa.koyu > .no, .sayfa.tam > .no { color:#fff; mix-blend-mode:normal; }
+  .tam img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .acilis { height:100%; padding:8cqw 7cqw; display:flex; flex-direction:column; }
+  .acilis .bno { font-size:max(10px,2.1cqw); letter-spacing:.22em; text-transform:uppercase; color:var(--gri); }
+  .acilis h2 { font-family:"Bodoni Moda",serif; font-weight:800; font-size:17cqw; line-height:.9; letter-spacing:-.03em; margin-top:auto; }
+  .acilis .sat { margin-top:5cqw; padding-top:3cqw; border-top:1px solid var(--mur); font-size:max(11px,2.7cqw); color:var(--gri); }
+  .izg { position:absolute; inset:7cqw 6cqw 10cqw; display:grid; gap:3.2cqw; }
+  .izg.ge { inset:0 0 0 0; gap:0; }
+  .hucre { position:relative; overflow:hidden; background:#eee; }
+  .hucre img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+  .hucre.kes img { height:112%; } .tam.kes img { height:119%; }
+  .gri img { filter:grayscale(1) contrast(1.05); }
+  .telefon { position:relative; aspect-ratio:9/16; overflow:hidden; background:#eee; }
+  .telefon img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .etk { position:absolute; left:6cqw; right:6cqw; top:6cqw; font-size:max(9px,1.9cqw); letter-spacing:.22em; text-transform:uppercase; color:var(--gri); }
+  .paket { padding:8cqw 7cqw 10cqw; display:flex; flex-direction:column; }
+  .paket .bno { font-size:max(10px,2.1cqw); letter-spacing:.22em; text-transform:uppercase; color:var(--gri); }
+  .paket .bl { display:grid; grid-template-columns:1fr; border-top:1px solid var(--mur); padding:4cqw 0; }
+  .paket .bl h3 { font-family:"Bodoni Moda",serif; font-weight:500; font-size:6.4cqw; line-height:1; margin-bottom:2cqw; }
+  .paket .bl p { font-size:max(11px,2.7cqw); line-height:1.5; color:var(--gri); }
+  .paket .liste { margin-top:auto; }
+  .paket .liste .bl:last-child { border-bottom:1px solid var(--mur); }
+  .kunye-sayfa { padding:8cqw 7cqw; display:flex; flex-direction:column; justify-content:space-between; }
+  .kunye-sayfa .mast { font-family:"Bodoni Moda",serif; font-weight:500; font-size:30cqw; line-height:.8; letter-spacing:-.035em; }
+  .kunye-sayfa .k { font-size:max(10px,2.1cqw); letter-spacing:.22em; text-transform:uppercase; display:flex; flex-direction:column; gap:2cqw; }
+
+  .telefon video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  /* içindekiler: 8 satır ekrana sığsın */
+  .liste-sayfa { padding:7cqw 8cqw 6cqw; }
+  .liste-sayfa li { padding:1.5cqw 0; grid-template-columns:7cqw 1fr; }
+  .liste-sayfa .no { font-size:max(9px,1.8cqw); padding-top:1.1cqw; }
+  .liste-sayfa .ad { font-size:4.5cqw; }
+  .liste-sayfa .ac { font-size:max(9px,1.9cqw); margin-top:.5cqw; }
+  .liste-sayfa .etiket { font-size:max(8px,1.7cqw); }
+  .liste-sayfa .kunye { margin-top:3cqw; font-size:max(8px,1.7cqw); }
+  .paket .bl { padding:2.6cqw 0; }
+  .paket .bl h3 { font-size:5.4cqw; margin-bottom:1.2cqw; }
+  .paket .bl p { font-size:max(9px,2.35cqw); line-height:1.45; }
+
+  /* reklam: kırpmasız, kare ve dikey */
+  .rk { position:absolute; inset:7cqw 12cqw 10cqw; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:3.2cqw; }
+  .rk.r1 { inset:7cqw 6cqw 10cqw; } .rk.r2 { inset:7cqw 22cqw 10cqw; }
+  .rk > div { width:100%; } .rk img { display:block; max-width:100%; width:auto; height:auto; margin:0 auto; box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18); }
+  .rk.r1 img, .rk.r3 > div > img { width:100%; }
+  .rk.r2 > div { width:auto; max-width:100%; } .rk.r2 img { max-height:57cqw; }
+  .rk .bc { display:flex; gap:3.2cqw; align-items:flex-start; } .rk .bc > div { flex:1; min-width:0; } .rk .bc img { width:100%; }
+
+  .hook { font-style:italic; font-weight:400; font-size:9.4cqw; line-height:1.05; letter-spacing:-.015em; margin-top:7cqw; max-width:92%; }
+  .pk .bl { padding:2.1cqw 0; } .pk .bl h3 { font-size:4.6cqw; margin-bottom:1cqw; } .pk .bl p { font-size:max(9px,2.2cqw); }
+  .pk .tg { font-family:"Inter Tight",sans-serif; font-size:max(8px,1.6cqw); letter-spacing:.2em; text-transform:uppercase; color:var(--gri); margin-left:2.5cqw; vertical-align:middle; }
+  .paket.pk .bno + .liste { margin-top:3cqw; }
+  .kunye-sayfa .cta { font-style:italic; font-weight:400; font-size:12cqw; line-height:1.04; letter-spacing:-.015em; }
+  .kunye-sayfa .k { letter-spacing:.14em; line-height:1.6; }
+  .pk .bl h3 { display:flex; align-items:baseline; justify-content:space-between; gap:2cqw; }
+  .pk .fy { font-family:"Inter Tight",sans-serif; font-size:max(9px,2.6cqw); font-weight:500; text-align:right; }
+  .pk .fy small { display:block; font-size:max(8px,1.8cqw); color:var(--gri); font-weight:400; margin-top:.4cqw; }
+
+  .tk { padding:7cqw 7cqw 9cqw; display:flex; flex-direction:column; height:100%; box-sizing:border-box; }
+  .tk .bno { font-size:max(9px,2cqw); letter-spacing:.22em; text-transform:uppercase; color:var(--gri); }
+  .tk .rozet { display:flex; flex-direction:column; gap:2.4cqw; margin-top:auto; }
+  .tk .rozet div { border:1px solid currentColor; padding:2.6cqw 3cqw; font-size:max(10px,2.6cqw); line-height:1.35; }
+  .tk .rozet b { display:block; font-family:"Bodoni Moda",serif; font-weight:500; font-size:4.6cqw; margin-bottom:.6cqw; }
+  .tk .dert { margin-top:4cqw; display:flex; flex-direction:column; }
+  .tk .dert > div { border-top:1px solid var(--mur); padding:3cqw 0; display:grid; grid-template-columns:1fr auto; gap:1cqw 3cqw; align-items:baseline; }
+  .tk .dert > div:last-child { border-bottom:1px solid var(--mur); }
+  .tk .dert q { font-family:"Bodoni Moda",serif; font-style:italic; font-size:5.2cqw; line-height:1.1; quotes:"“" "”"; }
+  .tk .dert span { font-size:max(9px,2cqw); letter-spacing:.16em; text-transform:uppercase; white-space:nowrap; }
+  .tk .dert p { grid-column:1 / -1; font-size:max(9px,2.3cqw); color:var(--gri); line-height:1.45; }
+  .tk .kart { border-top:1px solid var(--mur); padding:2.4cqw 0; }
+  .tk .kart h3 { font-family:"Bodoni Moda",serif; font-weight:500; font-size:4.6cqw; line-height:1.05; display:flex; justify-content:space-between; align-items:baseline; gap:2cqw; margin:0 0 .8cqw; }
+  .tk .kart .fy { text-align:right; font-family:"Inter Tight",sans-serif; font-weight:500; font-size:4cqw; white-space:nowrap; }
+  .tk .kart .fy s { display:block; font-size:max(8px,1.9cqw); color:var(--gri); font-weight:400; }
+  .tk .kart .fy em { display:block; font-style:normal; font-size:max(8px,1.8cqw); color:var(--gri); letter-spacing:.06em; }
+  .tk .kart p { font-size:max(9px,2.1cqw); line-height:1.45; color:var(--gri); margin:0; }
+  .tk .kart .icin { font-size:max(9px,2.1cqw); color:inherit; font-style:italic; margin-bottom:.6cqw; }
+  .tk .kart.one { background:#111; color:#fff; padding:3.2cqw 3.4cqw; border:0; margin:1.4cqw -3.4cqw; }
+  .tk .kart.one p, .tk .kart.one .fy s, .tk .kart.one .fy em { color:#c9c9c9; }
+  .tk .kart.one .tketk { display:inline-block; font-family:"Inter Tight",sans-serif; font-size:max(8px,1.6cqw); letter-spacing:.2em; text-transform:uppercase; background:#fff; color:#111; padding:.6cqw 1.4cqw; margin-bottom:1.4cqw; }
+  .tk .kart .deger { margin-top:1cqw; font-size:max(8px,1.9cqw); letter-spacing:.04em; }
+  .tk .cta { margin-top:auto; border-top:2px solid currentColor; padding-top:4cqw; }
+  .tk .cta .b { font-family:"Bodoni Moda",serif; font-style:italic; font-size:8.6cqw; line-height:1.04; }
+  .tk .cta .a { margin-top:2.4cqw; font-size:max(9px,2.3cqw); line-height:1.5; color:var(--gri); }
+  .tk .cta .kanal { margin-top:3cqw; font-size:max(9px,2cqw); letter-spacing:.2em; text-transform:uppercase; }
+
+  .bg { position:absolute; inset:0; }
+  .sayfa > .kart { position:absolute; box-shadow:0 2.4cqw 5cqw rgba(0,0,0,.28), 0 .6cqw 1.4cqw rgba(0,0,0,.18); background:#eee; }
+  .sayfa > .kart img { display:block; width:100%; height:100%; object-fit:cover; }
+  .ful { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .tel { position:absolute; left:50%; top:50%; width:54cqw; height:104cqw; transform:translate(-50%,-50%); background:#111; border-radius:8cqw; padding:1.5cqw;
+         box-shadow:0 3cqw 6cqw rgba(0,0,0,.3), inset 0 0 0 .5cqw #3a3a3a; }
+  .tel .ek { position:relative; width:100%; height:100%; background:#fff; border-radius:6.6cqw; overflow:hidden; padding:9cqw .4cqw .4cqw; }
+  .tel .ada { position:absolute; left:50%; top:2.4cqw; width:15cqw; height:4.2cqw; background:#111; border-radius:3cqw; transform:translateX(-50%); z-index:2; }
+  .tel .izr { display:grid; grid-template-columns:repeat(3,1fr); gap:.4cqw; }
+  .tel .izr div { aspect-ratio:3/5.55; overflow:hidden; background:#eee; }
+  .tel .izr img { width:100%; height:100%; object-fit:cover; display:block; }
+  .bos .etk { top:7cqw; }
+</style>
+</head>
+<body>
+
+<!-- 1 · KAPAK -->
+<section class="yayilim">
+  <div class="sayfa kapak">
+    <div class="ust"><span>Teklif</span><span>Portfolyo · Teklif 2026</span></div>
+    <div class="mast serif">CHILL</div>
+    <div class="foto">
+      <img src="img/kapak-yatay.png" alt="">
+      <div class="alt el"><span>Çekim</span><span>Kreatif</span><span>Video</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa foto-sayfa">
+    <img src="img/is-06.png" alt="">
+    <div class="dev serif"><div><span>İ</span><span>Ç</span><span>İ</span><span>N</span></div><div><span>D</span><span>E</span><span>K</span><span>İ</span></div><div><span>L</span><span>E</span><span>R</span></div></div>
+    <img class="kesik" src="img/is-05.png" alt="">
+  </div>
+  <div class="sayfa liste-sayfa">
+    <div class="etiket">Bu teklifte</div>
+    <ol>
+      <li><span class="no">01</span><span class="ad">Moda çekimi</span><span class="ac">Stüdyo ve sokak kareleri</span></li>
+      <li><span class="no">02</span><span class="ad">Ürün ve mekân</span><span class="ac">Işık, doku, malzeme</span></li>
+      <li><span class="no">03</span><span class="ad">Reklam kreatifi</span><span class="ac">Meta ve pazaryeri için kare ve dikey</span></li>
+      <li><span class="no">04</span><span class="ad">Sosyal medya yönetimi</span><span class="ac">Feed planı ve postlar</span></li>
+      <li><span class="no">05</span><span class="ad">Video</span><span class="ac">Reels, TikTok, reklam videosu</span></li>
+      <li><span class="no">06</span><span class="ad">Yapay zeka</span><span class="ac">Çekimsiz video ve görsel üretimi</span></li>
+      <li><span class="no">07</span><span class="ad">Fotoğraf</span><span class="ac">Siyah beyaz seçki</span></li>
+      <li><span class="no">08</span><span class="ad">Paketler</span><span class="ac">Kapsam ve çalışma biçimi</span></li>
+    </ol>
+    <div class="kunye"><span>Chill Dijital</span><span>02</span></div>
+  </div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="acilis"><div class="bno">Bölüm 01</div><div class="hook serif">Kıyafet zaten güzeldi.<br>Biz sadece satmasını sağladık.</div><h2>Moda<br>çekimi</h2><div class="sat">Stüdyo ve sokak kareleri.</div></div><span class="no">03</span></div>
+  <div class="sayfa sag tam"><img src="img/o-moda.jpg" alt="" style="object-position:50% 50%"><span class="no">04</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:88.00cqw;align-items:center;justify-content:center"><img src="img/sb-012.jpg" alt="" style="flex:665.58 1 0;min-width:0;aspect-ratio:0.6656;object-fit:contain;display:block"><img src="img/sb-013.jpg" alt="" style="flex:680.92 1 0;min-width:0;aspect-ratio:0.6809;object-fit:contain;display:block"></div></div><span class="no">05</span></div>
+  <div class="sayfa sag"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:88.00cqw;align-items:center;justify-content:center"><img src="img/sb-003.jpg" alt="" style="flex:800.00 1 0;min-width:0;aspect-ratio:0.8000;object-fit:contain;display:block"></div></div><span class="no">06</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:88.00cqw;align-items:center;justify-content:center"><img src="img/sb-025.jpg" alt="" style="flex:800.00 1 0;min-width:0;aspect-ratio:0.8000;object-fit:contain;display:block"></div></div><span class="no">07</span></div>
+  <div class="sayfa sag"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:45.92cqw;align-items:center;justify-content:center"><img src="img/sb-005.jpg" alt="" style="flex:800.00 1 0;min-width:0;aspect-ratio:0.8000;object-fit:contain;display:block"></div><div style="display:flex;gap:3.2cqw;width:45.92cqw;align-items:center;justify-content:center"><img src="img/sb-006.jpg" alt="" style="flex:800.00 1 0;min-width:0;aspect-ratio:0.8000;object-fit:contain;display:block"></div></div><span class="no">08</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="acilis"><div class="bno">Bölüm 02</div><div class="hook serif">Granit bile poz verdi.<br>Sıra sizin ürününüzde.</div><h2>Ürün<br>ve mekân</h2><div class="sat">Işık, doku, malzeme.</div></div><span class="no">09</span></div>
+  <div class="sayfa sag"><div class="izg" style="grid-template-columns:1fr;grid-template-rows:1fr;grid-template-areas:'a'"><div class="hucre " style="grid-area:a"><img src="img/is-03.png" alt="" style="object-position:50% 50%"></div></div><span class="no">10</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="izg" style="grid-template-columns:1fr 1fr;align-content:center;align-items:center"><div class="hucre" style="aspect-ratio:9/16"><img src="img/urunfoto-01.jpg" alt="" style="object-fit:contain"></div><div class="hucre" style="aspect-ratio:9/16"><img src="img/urunfoto-02.jpg" alt="" style="object-fit:contain"></div></div><span class="no">11</span></div>
+  <div class="sayfa sag"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:88.00cqw;align-items:center;justify-content:center"><img src="img/is-04.jpg" alt="" style="flex:800.29 1 0;min-width:0;aspect-ratio:0.8003;object-fit:contain;display:block"></div></div><span class="no">12</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="acilis"><div class="bno">Bölüm 03</div><div class="hook serif">Başparmak kaydırmayı bıraktı.<br>İşimiz bu.</div><h2>Reklam<br>kreatifi</h2><div class="sat">Meta ve pazaryeri için kare ve dikey.</div></div><span class="no">13</span></div>
+  <div class="sayfa sag"><div class="rk r1"><div><img src="img/kreatif-03-kirp.jpg" alt=""></div></div><span class="no">14</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:57.40cqw;align-items:center;justify-content:center"><img src="img/s-reklam-069.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div><div style="display:flex;gap:3.2cqw;width:57.40cqw;align-items:center;justify-content:center"><img src="img/s-reklam-100.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div></div><span class="no">15</span></div>
+  <div class="sayfa sag"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:88.00cqw;align-items:center;justify-content:center"><img src="img/s-reklam-102.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div></div><span class="no">16</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:88.00cqw;align-items:center;justify-content:center"><img src="img/s-reklam-027.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div></div><span class="no">17</span></div>
+  <div class="sayfa sag"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:88.00cqw;align-items:center;justify-content:center"><img src="img/s-reklam-042.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div></div><span class="no">18</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:88.00cqw;align-items:center;justify-content:center"><img src="img/s-reklam-088.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div></div><span class="no">19</span></div>
+  <div class="sayfa sag"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:88.00cqw;align-items:center;justify-content:center"><img src="img/s-reklam-089.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div></div><span class="no">20</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:57.40cqw;align-items:center;justify-content:center"><img src="img/s-reklam-070.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div><div style="display:flex;gap:3.2cqw;width:57.40cqw;align-items:center;justify-content:center"><img src="img/s-reklam-073.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div></div><span class="no">21</span></div>
+  <div class="sayfa sag"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:57.40cqw;align-items:center;justify-content:center"><img src="img/s-reklam-105.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div><div style="display:flex;gap:3.2cqw;width:57.40cqw;align-items:center;justify-content:center"><img src="img/s-reklam-106.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div></div><span class="no">22</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:57.40cqw;align-items:center;justify-content:center"><img src="img/s-reklam-062.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div><div style="display:flex;gap:3.2cqw;width:57.40cqw;align-items:center;justify-content:center"><img src="img/s-reklam-095.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div></div><span class="no">23</span></div>
+  <div class="sayfa sag"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:88.00cqw;align-items:center;justify-content:center"><img src="img/s-reklam-096.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18)"></div></div><span class="no">24</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="acilis"><div class="bno">Bölüm 04</div><div class="hook serif">Feed'iniz vitrininiz.<br>Tozlu vitrinden kimse alışveriş yapmaz.</div><h2>Sosyal<br>medya<br>yönetimi</h2><div class="sat">Feed planı ve tekil postlar.</div></div><span class="no">25</span></div>
+  <div class="sayfa sag"><div class="bg" style="background:radial-gradient(120% 90% at 30% 25%,#f0d9bd 0%,#d49a64 55%,#8a4e25 100%)"></div><div class="kart" style="left:13cqw;right:13cqw;top:9cqw;bottom:13cqw"><img src="img/o-sosyal-2.jpg" alt=""></div><span class="no">26</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#f8de8a 0%,#b89424 55%,#3b2e07 100%)"></div><div class="etk" style="color:#3b2305">Feed · Drynex</div><img src="img/o2-d8-kes.png" alt="" style="position:absolute;left:5cqw;width:94cqw;top:30cqw;transform:rotate(-4deg);filter:drop-shadow(0 3cqw 3cqw rgba(60,30,0,.4))"><span class="no" style="color:#3b2305">27</span></div>
+  <div class="sayfa sag"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#2f7cc9 0%,#1b5aa3 55%,#0c2f5c 100%)"></div><div class="kart" style="left:9cqw;right:9cqw;top:9cqw;width:82cqw;height:109.3cqw"><img src="img/o2-d8.jpg" alt=""></div><span class="no">28</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#4d6891 0%,#10346b 55%,#020f22 100%)"></div><div class="etk" style="color:#fff">Feed · Drynex</div><div class="tel" style="top:53%;width:58cqw;height:112cqw"><div class="ada"></div><div class="ek" style="padding:12cqw 0 0;background:#fff"><img src="img/o2-d10.jpg" alt="" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover"><div style="margin:3.4cqw 3cqw 0;height:1.4cqw;background:#e3e3e3;border-radius:1cqw"></div><div style="margin:1.6cqw 3cqw 0;height:1.4cqw;width:60%;background:#e3e3e3;border-radius:1cqw"></div></div></div><span class="no" style="color:#fff">29</span></div>
+  <div class="sayfa sag"><div class="bg" style="background:radial-gradient(120% 90% at 50% 20%,#f7a94f 0%,#e9732a 55%,#9c3f10 100%)"></div><div class="kart" style="left:4cqw;top:15cqw;width:45cqw;height:60cqw"><img src="img/o2-d60.jpg" alt=""></div><div class="kart" style="left:51cqw;top:45cqw;width:45cqw;height:60cqw"><img src="img/o2-d61.jpg" alt=""></div><span class="no">30</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#c5f884 0%,#73b81c 55%,#233b04 100%)"></div><div class="etk" style="color:#fff">Feed · Drynex</div><div class="kart" style="left:10cqw;top:12cqw;width:80cqw;height:106.7cqw"><img src="img/o2-d7.jpg" alt=""></div><span class="no" style="color:#fff">31</span></div>
+  <div class="sayfa sag"><div class="bg" style="background:radial-gradient(120% 90% at 50% 20%,#f2b04c 0%,#d9772a 55%,#8c3c12 100%)"></div><div class="kart" style="left:10cqw;top:16cqw;width:80cqw;height:106.7cqw"><img src="img/o2-d9.jpg" alt=""></div><span class="no">32</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#997e69 0%,#714e31 55%,#24180e 100%)"></div><div class="etk" style="color:#fff">Feed · Lulapi</div><div class="kart" style="left:5cqw;top:15cqw;width:45cqw;height:60.0cqw"><img src="img/s-feed-018.jpg" alt=""></div><div class="kart" style="left:50cqw;top:47cqw;width:45cqw;height:60.0cqw"><img src="img/is-02.jpg" alt=""></div><span class="no" style="color:#fff">33</span></div>
+  <div class="sayfa sag"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#bfb6ac 0%,#8d8274 55%,#2d2924 100%)"></div><div class="etk" style="color:#fff">Feed · Lulapi</div><div class="kart" style="left:12.0cqw;top:15.4cqw;width:76.0cqw;height:101.3cqw"><img src="img/s-feed-020.jpg" alt=""></div><span class="no" style="color:#fff">34</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#89bfd0 0%,#3b849a 55%,#102931 100%)"></div><div class="etk" style="color:#fff">Feed · Uyku ürünleri</div><div class="kart" style="left:5cqw;top:15cqw;width:45cqw;height:56.2cqw"><img src="img/uyku-1.jpg" alt=""></div><div class="kart" style="left:50cqw;top:47cqw;width:45cqw;height:56.2cqw"><img src="img/uyku-2.jpg" alt=""></div><span class="no" style="color:#fff">35</span></div>
+  <div class="sayfa sag"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#8cc1d0 0%,#3e859a 55%,#112a31 100%)"></div><div class="etk" style="color:#fff">Feed · Uyku ürünleri</div><div class="kart" style="left:5cqw;top:15cqw;width:45cqw;height:56.2cqw"><img src="img/uyku-3.jpg" alt=""></div><div class="kart" style="left:50cqw;top:47cqw;width:45cqw;height:56.2cqw"><img src="img/uyku-4.jpg" alt=""></div><span class="no" style="color:#fff">36</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#7f9ab5 0%,#3d6186 55%,#111e2b 100%)"></div><div class="etk" style="color:#fff">Feed · Camp Scoutland</div><div class="kart" style="left:12.0cqw;top:16.0cqw;width:76.0cqw;height:100.0cqw"><img src="img/s-feed-038.jpg" alt=""></div><span class="no" style="color:#fff">37</span></div>
+  <div class="sayfa sag"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#918473 0%,#6b5a43 55%,#221c14 100%)"></div><div class="etk" style="color:#fff">Feed · Camp Scoutland</div><div class="tel" style="top:53%"><div class="ada"></div><div class="ek" style="padding:10cqw 0 1cqw;display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:2.4cqw;padding:0 2.6cqw 2.6cqw"><div style="width:9cqw;height:9cqw;border-radius:50%;background:#6b5a43;flex:none"></div><div style="flex:1;display:flex;flex-direction:column;gap:1.2cqw"><div style="height:1.3cqw;width:70%;background:#e3e3e3;border-radius:1cqw"></div><div style="height:1.3cqw;width:45%;background:#e3e3e3;border-radius:1cqw"></div></div></div><div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><img src="img/s-feed-037-bk.jpg" alt="" style="display:block;max-width:100%;max-height:100%;object-fit:contain"></div></div></div><span class="no" style="color:#fff">38</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#7e8a6a 0%,#3c4634 55%,#12160f 100%)"></div><div class="etk" style="color:#fff">Feed · Chaxy</div><div class="tel" style="top:53%"><div class="ada"></div><div class="ek" style="padding:10cqw 0 1cqw;display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:2.4cqw;padding:0 2.6cqw 2.6cqw"><div style="width:9cqw;height:9cqw;border-radius:50%;background:#3c4634;flex:none"></div><div style="flex:1;display:flex;flex-direction:column;gap:1.2cqw"><div style="height:1.3cqw;width:70%;background:#e3e3e3;border-radius:1cqw"></div><div style="height:1.3cqw;width:45%;background:#e3e3e3;border-radius:1cqw"></div></div></div><div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><img src="img/s-feed-039-bk.jpg" alt="" style="display:block;max-width:100%;max-height:100%;object-fit:contain"></div></div></div><span class="no" style="color:#fff">39</span></div>
+  <div class="sayfa sag"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#8597f8 0%,#1d35b8 55%,#040d3b 100%)"></div><div class="etk" style="color:#fff">Feed · Chill Dijital</div><div class="tel" style="top:53%"><div class="ada"></div><div class="ek" style="padding:10cqw 0 1cqw;display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:2.4cqw;padding:0 2.6cqw 2.6cqw"><div style="width:9cqw;height:9cqw;border-radius:50%;background:#1d35b8;flex:none"></div><div style="flex:1;display:flex;flex-direction:column;gap:1.2cqw"><div style="height:1.3cqw;width:70%;background:#e3e3e3;border-radius:1cqw"></div><div style="height:1.3cqw;width:45%;background:#e3e3e3;border-radius:1cqw"></div></div></div><div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><img src="img/s-feed-040-bk.jpg" alt="" style="display:block;max-width:100%;max-height:100%;object-fit:contain"></div></div></div><span class="no" style="color:#fff">40</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="acilis"><div class="bno">Bölüm 05</div><div class="hook serif">İlk 3 saniye bizim.<br>Kalan 12 saniye satışın.</div><h2>Video</h2><div class="sat">Dikey, kısa reklam ve Reels videoları.</div></div><span class="no">41</span></div>
+  <div class="sayfa sag"><div class="etk">Reels · TikTok · Reklam videosu</div><div style="position:absolute;inset:16cqw 6cqw 10cqw"><div style="position:absolute;left:0;top:0;width:47%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/is-07.jpg" src="img/is-07.mp4"></video></div></div><div style="position:absolute;right:0;top:32cqw;width:47%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/is-08.jpg" src="img/is-08.mp4"></video></div></div></div><span class="no">42</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="etk">Reels · TikTok · Reklam videosu</div><div style="position:absolute;inset:16cqw 6cqw 10cqw"><div style="position:absolute;left:0;top:0;width:47%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/is-09.jpg" src="img/is-09.mp4"></video></div></div><div style="position:absolute;right:0;top:32cqw;width:47%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/is-10.jpg" src="img/is-10.mp4"></video></div></div></div><span class="no">43</span></div>
+  <div class="sayfa sag"><div class="bg" style="background:radial-gradient(120% 90% at 50% 25%,#3a3a3a 0%,#161616 55%,#050505 100%)"></div><div class="etk" style="color:#bbb">Reels kapağı</div><div class="kart" style="left:6cqw;top:13cqw;width:43cqw;height:76.4cqw"><img src="img/kapak-semih-001.jpg" alt=""></div><div class="kart" style="left:51cqw;top:25cqw;width:43cqw;height:76.4cqw"><img src="img/kapak-semih-024.jpg" alt=""></div><span class="no" style="color:#bbb">44</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="etk">Reels · TikTok · Reklam videosu</div><div style="position:absolute;inset:16cqw 6cqw 10cqw"><div style="position:absolute;left:0;top:0;width:47%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/vid-otomotiv.jpg" src="img/vid-otomotiv.mp4"></video></div></div><div style="position:absolute;right:0;top:32cqw;width:47%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/vid-taki.jpg" src="img/vid-taki.mp4"></video></div></div></div><span class="no">45</span></div>
+  <div class="sayfa sag"><div class="etk">Reels · TikTok · Reklam videosu</div><div style="position:absolute;inset:16cqw 6cqw 10cqw"><div style="position:absolute;left:0;top:0;width:47%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/vid-tas2.jpg" src="img/vid-tas2.mp4"></video></div></div><div style="position:absolute;right:0;top:32cqw;width:47%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/vid-tas1.jpg" src="img/vid-tas1.mp4"></video></div></div></div><span class="no">46</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="acilis"><div class="bno">Bölüm 06</div><div class="hook serif">Oyuncu yok, set yok,<br>bahane yok.</div><h2>Yapay<br>zeka</h2><div class="sat">Çekimsiz video ve görsel üretimi.</div></div><span class="no">47</span></div>
+  <div class="sayfa sag"><div class="etk">Reels · TikTok · Reklam videosu</div><div style="position:absolute;inset:16cqw 6cqw 10cqw"><div style="position:absolute;left:0;top:0;width:47%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/ai-tanisma.jpg" src="img/ai-tanisma.mp4"></video></div></div><div style="position:absolute;right:0;top:32cqw;width:47%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/ai-banka.jpg" src="img/ai-banka.mp4"></video></div></div></div><span class="no">48</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="etk">Reels · TikTok · Reklam videosu</div><div style="position:absolute;inset:16cqw 6cqw 10cqw"><div style="position:absolute;left:0;top:0;width:47%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/ai-hesap.jpg" src="img/ai-hesap.mp4"></video></div></div><div style="position:absolute;right:0;top:32cqw;width:47%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/ai-telefon.jpg" src="img/ai-telefon.mp4"></video></div></div></div><span class="no">49</span></div>
+  <div class="sayfa sag"><div class="izg" style="grid-template-columns:1fr;justify-items:center;align-items:center;inset:14cqw 6cqw 10cqw"><div style="height:100%;aspect-ratio:9/16"><div class="telefon" style="height:100%"><div class="telefon"><video autoplay muted loop playsinline preload="metadata" poster="img/ai-firin.jpg" src="img/ai-firin.mp4"></video></div></div></div></div><span class="no">50</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol tam"><img src="img/o-foto-2.jpg" alt="" style="object-position:42% 50%"><span class="no">51</span></div>
+  <div class="sayfa sag"><div class="acilis"><div class="bno">Bölüm 07</div><div class="hook serif">Işığı bekledik.<br>Bazen saatlerce.</div><h2>Fotoğraf</h2><div class="sat">Siyah beyaz seçki.</div></div><span class="no">52</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol tam gri"><div class="tam gri" style="position:absolute;inset:0;overflow:hidden"><img src="img/arsllonga-05.jpg" alt="" style="object-position:50% 30%"></div><span class="no">53</span></div>
+  <div class="sayfa sag"><div class="izg" style="grid-template-columns:1fr;grid-template-rows:1fr;grid-template-areas:'a'"><div class="hucre gri" style="grid-area:a"><img src="img/arsllonga-06.jpg" alt="" style="object-position:50% 50%"></div></div><span class="no">54</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="gri" style="position:absolute;inset:0"><div style="position:absolute;inset:7cqw 6cqw 10cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2cqw"><div style="display:flex;gap:3.2cqw;width:88.00cqw;align-items:center;justify-content:center"><img src="img/arsllonga-02.jpg" alt="" style="flex:1000.00 1 0;min-width:0;aspect-ratio:1.0000;object-fit:contain;display:block"></div></div></div><span class="no">55</span></div>
+  <div class="sayfa sag"><div class="izg" style="grid-template-columns:1fr;grid-template-rows:1fr;grid-template-areas:'a'"><div class="hucre gri" style="grid-area:a"><img src="img/arsllonga-08.jpg" alt="" style="object-position:50% 20%"></div></div><span class="no">56</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="tk">
+    <div class="bno">Bölüm 08 · Paketler</div>
+    <div class="hook serif">Gördükleriniz<br>sizin markanızda<br>da olabilir.</div>
+    <div class="rozet">
+      <div><b>Beğenene kadar revize</b>Onaylamadığınız hiçbir iş yayına çıkmaz.</div>
+      <div><b>Çalışmayan kreatif yenilenir</b>CPAS paketlerinde reklamı tutmayan kreatifi yeniden üretiriz.</div>
+      <div><b>Tek ekip</b>Çekim, kreatif, video, sosyal medya ve reklam aynı masada.</div>
+    </div>
+  </div><span class="no">57</span></div>
+  <div class="sayfa sag"><div class="tk">
+    <div class="bno">Hangi derdiniz var?</div>
+    <div class="dert">
+      <div><q>Paylaşacak içerik yok.</q><span>→ Ön yüz</span><p>Hesabınız her ay düzenli dolar; plan, tasarım, açıklama ve yayın bizden.</p></div>
+      <div><q>Paylaşıyoruz ama büyümüyor.</q><span>→ Standart</span><p>Gerçek çekim + yapay zeka Reels ile hesap canlanır, her ay strateji görüşmesiyle yön düzeltilir.</p></div>
+      <div><q>Rakip her yerde, biz yokuz.</q><span>→ Büyüme</span><p>Instagram, TikTok ve Shorts'ta birlikte, gündemi yakalayan içerikle.</p></div>
+      <div><q>Reklam dönüyor, satış yok.</q><span>→ CPAS</span><p>Meta CPAS kurulumu ve yönetimi; tutmayan kreatif yenilenir.</p></div>
+      <div><q>Tek bir video lazım.</q><span>→ Tek iş</span><p>Aylık bağlılık olmadan ürün ya da reklam videosu.</p></div>
+    </div>
+  </div><span class="no">58</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="tk">
+    <div class="bno">A · Aylık sosyal medya</div>
+    <div style="margin-top:3cqw">
+      <div class="kart"><h3>Sosyal medya ön yüz<span class="fy">18.500 TL<em>günde ~620 TL</em></span></h3><p class="icin">Düzenli, şık bir hesap isteyenlere</p><p>12 post/karusel · 15 story · 4 yapay zeka Reels<br>Instagram + Facebook · içerik planı, açıklama ve yayın · aylık rapor</p></div>
+      <div class="kart one"><span class="tketk">Önerilen</span><h3>Standart yönetim<span class="fy">39.000 TL<em>günde ~1.300 TL</em></span></h3><p class="icin">Hesabını büyütmek isteyen markalara</p><p>12 post · 20 story · 10 Reels (6 gerçek çekim + 4 yapay zeka) · ayda yarım gün çekim<br>Instagram + TikTok · yorum/DM ilk yanıt (hafta içi) · aylık rapor + strateji görüşmesi</p><p class="deger">Yalnız yarım gün çekim (21.000 TL) + 4 AI video (20.000 TL) ayrı alınsa 41.000 TL eder.</p></div>
+      <div class="kart"><h3>Büyüme paketi<span class="fy">62.000 TL<em>günde ~2.070 TL</em></span></h3><p class="icin">Her platformda görünmek isteyenlere</p><p>16 post · 30 story · 14 Reels (10 gerçek çekim + 4 yapay zeka) · ayda tam gün çekim<br>Instagram + TikTok + Shorts · gündem içerikleri · haftalık özet + aylık görüşme</p></div>
+    </div>
+  </div><span class="no">59</span></div>
+  <div class="sayfa sag"><div class="tk">
+    <div class="bno">A · Reklam + içerik</div>
+    <div style="margin-top:3cqw">
+      <div class="kart"><h3>CPAS + Sosyal medya<span class="fy">50.000 TL/ay<em>ilk ay 63.000 TL (kurulum)</em></span></h3><p class="icin">Hem hesabı hem satışı büyütmek isteyenlere</p><p>Meta CPAS kurulumu ve yönetimi + Standart sosyal medya yönetimi içeriği<br>Çalışmayan reklam kreatifi yenilenir</p></div>
+      <div class="kart"><h3>CPAS + Kreatif seti<span class="fy">29.000 TL/ay<em>ilk ay 42.000 TL (kurulum)</em></span></h3><p class="icin">Pazaryerinde reklamla satış isteyenlere</p><p>Meta CPAS kurulumu ve yönetimi · ayda 1 kreatif seti · 4 yapay zeka reklam videosu<br>Çalışmayan reklam kreatifi yenilenir</p></div>
+    </div>
+    <div class="bno" style="margin-top:5cqw">B · Tek iş</div>
+    <div style="margin-top:1.4cqw">
+      <div class="kart"><h3>Görsel kreatif + 2 AI video<span class="fy">10.000 TL</span></h3><p>6 hook'lu kare reklam görseli + 2 yapay zeka reklam videosu</p></div>
+      <div class="kart"><h3>Tek AI video<span class="fy">5.000 TL</span></h3><p>15–20 sn ürün ya da reklam videosu · 1 hook · altyazı + CTA</p></div>
+      <div class="kart"><h3>3 farklı AI video<span class="fy">12.000 TL</span></h3><p>Aynı ürüne 3 farklı açılışlı video: hangisinin sattığını test edersiniz</p></div>
+    </div>
+  </div><span class="no">60</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa sol"><div class="tk">
+    <div class="bno">C · Ek hizmet</div>
+    <div style="margin-top:3cqw">
+      <div class="kart"><h3>Çekim · yarım gün<span class="fy">21.000 TL</span></h3><p>4 saat çekim + 6 kurgulu Reels</p></div>
+      <div class="kart"><h3>Çekim · tam gün<span class="fy">34.000 TL</span></h3><p>8 saat çekim + 12 kurgulu Reels</p></div>
+      <div class="kart"><h3>Hedefli reklam yönetimi<span class="fy">7.500 TL/ay<em>paketle 5.000 TL/ay</em></span></h3><p>Hedef kitleye video/erişim reklamı (Meta); reklam bütçesini marka öder<br>Rapor: erişim, izlenme, profil ziyareti, takip</p></div>
+    </div>
+    <div class="bno" style="margin-top:5cqw">Koşullar</div>
+    <div style="margin-top:1.4cqw">
+      <div class="kart"><h3>Süre</h3><p>Aylık paketlerde en az 3 ay</p></div>
+      <div class="kart"><h3>Revize</h3><p>Beğenene kadar revize</p></div>
+    </div>
+  </div><span class="no">61</span></div>
+  <div class="sayfa sag"><div class="tk">
+    <div class="bno">İlk adım</div>
+    <div class="hook serif">Markanızı anlatın.<br>Hangi paketin size<br>uyduğunu biz söyleyelim.</div>
+    <div class="cta">
+      <div class="b">Bu hafta konuşalım.</div>
+      <div class="a">Kısa bir görüşmede hesabınıza bakar, size uygun paketi ve ilk ayın planını çıkarırız.</div>
+      <div class="kanal">WhatsApp · <a href="https://wa.me/905377969068" style="color:inherit">0537 796 90 68</a></div>
+    </div>
+  </div><span class="no">62</span></div>
+</section>
+
+<section class="yayilim">
+  <div class="sayfa kunye-sayfa sol"><div class="mast">CHILL</div><div class="cta serif">Bir sonraki işimiz<br>sizin markanız<br>olsun.</div><div class="k"><span>Chill Dijital · Çekim · Kreatif · Video · Sosyal medya · Yapay zeka</span></div><span class="no">63</span></div>
+</section>
+
+
+</body>
+</html>
